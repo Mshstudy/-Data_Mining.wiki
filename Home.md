@@ -8,7 +8,7 @@ import random #随机
 import re #用正则表达式提取url
 import time #生成时间
 import datetime 
-# 伪装浏览器请求头
+## 伪装浏览器请求头
 headers ={
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36',
     'Accept': 'application/json, text/javascript, */*; q=0.01',
@@ -69,8 +69,8 @@ def baidu_search(v_keyword,v_result_file,v_max_page):
                 if len(release_time1) > 8:
                     release_time2 = date_transder(release_time1)
                     #print(release_time2)
-#                     release_time3 = datetime.datetime.strptime(release_time2, "%Y-%m-%d")
-#                     print(release_time3)
+                    #release_time3 = datetime.datetime.strptime(release_time2, "%Y-%m-%d")
+                    #print(release_time3)
                     release_time = release_time2
                     #print(release_time2 < start_time)
                     if release_time2 < start_time:
@@ -80,7 +80,7 @@ def baidu_search(v_keyword,v_result_file,v_max_page):
                     release_time = release_time1
             except:
                 release_time=""
-#             print(release_time)
+             #print(release_time)
             crawling_time =  time.strftime("%Y-%m-%d",time.localtime())
             try:
                 desc=result.find(class_='c-font-normal c-color-text').text
@@ -128,7 +128,7 @@ if __name__=='__main__':
     for search_keyword in search_keyword_list:
         max_page = 10
         baidu_search(v_keyword=search_keyword,v_result_file=result_file,v_max_page=max_page)
-#     result_file = '爬取百度新闻_{}_前{}页.csv'.format(search_keyword,max_page) #保存结果的文件名
+   #result_file = '爬取百度新闻_{}_前{}页.csv'.format(search_keyword,max_page) #保存结果的文件名
     # 如果结果文件存在，先删除
     
     
